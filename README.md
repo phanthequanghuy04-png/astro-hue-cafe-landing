@@ -81,12 +81,19 @@ src/
 public/
   robots.txt  favicon.svg  og-*.jpg       # per-page Open Graph images
 docs/screenshots/    # Lighthouse reports + responsive screenshots
-.github/workflows/deploy.yml  # build + deploy to GitHub Pages on every push to main
+scripts/check-responsive.mjs  # Playwright responsive + interaction checks
 ```
 
 ## Deploy
 
-Pushing to `main` deploys automatically to GitHub Pages via the workflow in `.github/workflows/deploy.yml`. To deploy the same code elsewhere, set `base` in `astro.config.mjs` to `undefined` (and update `site.base` in `src/data/site.ts`) if the host serves the site at a root domain — Cloudflare Pages and Vercel both work with a plain `npm run build`.
+The live demo is served from GitHub Pages: the production build (`npm run build`) is published to the `gh-pages` branch. To redeploy after changes:
+
+```sh
+npm run build
+# publish ./dist to the gh-pages branch (e.g. with `git subtree` or a small deploy script)
+```
+
+To deploy the same code elsewhere, set `base` in `astro.config.mjs` to `undefined` (and update `site.base` in `src/data/site.ts`) if the host serves the site at a root domain — Cloudflare Pages and Vercel both work with a plain `npm run build`. (A GitHub Actions workflow can replace the manual `gh-pages` publish once the repo token has the `workflow` scope.)
 
 To connect the booking form, create a free form at [Formspree](https://formspree.io) and paste its ID into `formspreeId` in `src/data/site.ts`.
 
