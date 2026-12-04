@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Original brand palette — warm cream, deep river green, terracotta clay. */
+  --color-cream-50: #faf6ef;
+  --color-cream-100: #f3ecdd;
+  --color-cream-200: #e6d9bd;
+  --color-leaf-500: #2f6b4f;
+  --color-leaf-600: #245741;
+  --color-leaf-700: #1d4636;
+  --color-leaf-800: #173729;
+  --color-leaf-900: #10261d;
+  --color-clay-500: #c2542b;
+  --color-clay-600: #a8431f;
+  --color-clay-700: #8c3719;
+  --color-ink-900: #221d18;
+  --color-ink-700: #4a4238;
+  --color-ink-500: #6f6558;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7). Never remove outlines. */
+:focus-visible {
+  outline: 3px solid var(--color-clay-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Markdown content (menu / journal detail pages) — hand-written, no plugin. */
+.md-content > * + * {
+  margin-top: 1.25rem;
+}
+.md-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-leaf-900);
+  margin-top: 2rem;
+}
+.md-content p {
+  line-height: 1.75;
+}
+.md-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  line-height: 1.75;
+}
+.md-content strong {
+  color: var(--color-ink-900);
+}
+
+/* Below-fold sections: skip layout/paint until near the viewport.
+   Big win for mobile main-thread time on a long landing page. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* FAQ accordion: smooth open/close, marker replaced by a custom chevron. */
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item .faq-chevron {
+  transition: transform 0.2s ease;
+}
+details.faq-item[open ] .faq-chevron {
+  transform: rotate(180deg);
+}

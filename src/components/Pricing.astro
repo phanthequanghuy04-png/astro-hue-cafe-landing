@@ -1,0 +1,88 @@
+---
+import { href } from '../data/site';
+
+const sets = [
+  {
+    name: 'Morning Set',
+    priceVnd: '89,000₫',
+    priceUsd: '≈ $3.50',
+    serves: 'For one',
+    items: ['Salt coffee or drip coffee', 'Grilled pork banh mi', 'Fresh fruit of the day'],
+    note: 'Served until 10:30 AM',
+  },
+  {
+    name: 'Riverside Set',
+    priceVnd: '149,000₫',
+    priceUsd: '≈ $5.90',
+    serves: 'For two',
+    items: [
+      'Two drinks of your choice',
+      'Two banh mi or one banh mi + mango sticky rice',
+      'Riverside terrace seating',
+    ],
+    note: 'Our most popular set',
+    popular: true,
+  },
+  {
+    name: 'Family Set',
+    priceVnd: '299,000₫',
+    priceUsd: '≈ $11.90',
+    serves: 'For four',
+    items: [
+      'Four drinks of your choice',
+      'Four banh mi + mango sticky rice to share',
+      'Lotus tea to finish',
+    ],
+    note: 'Best for a slow afternoon together',
+  },
+];
+---
+
+<section id="sets" aria-labelledby="sets-heading" class="cv-auto mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Set menus</p>
+  <h2 id="sets-heading" class="mt-2 font-serif text-3xl font-bold text-leaf-900">
+    One price, everything included
+  </h2>
+  <p class="mt-3 max-w-2xl leading-relaxed text-ink-700">
+    Eating alone or with friends, a set menu is the simplest way to order — one price, no
+    decisions at the table. Prices include tax. Everything is made fresh to order.
+  </p>
+
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    {
+      sets.map((set) => (
+        <article
+          class={`relative rounded-2xl border bg-white p-6 shadow-sm ${
+            set.popular ? 'border-clay-500 ring-2 ring-clay-500' : 'border-cream-200'
+          }`}
+        >
+          {set.popular && (
+            <p class="absolute -top-3 left-6 rounded-full bg-clay-500 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
+              Most popular
+            </p>
+          )}
+          <h3 class="font-serif text-2xl font-bold text-leaf-900">{set.name}</h3>
+          <p class="mt-1 text-sm text-ink-500">{set.serves}</p>
+          <p class="mt-3 text-3xl font-bold text-clay-600">
+            {set.priceVnd}
+            <span class="ml-2 align-middle text-sm font-semibold text-ink-500">{set.priceUsd}</span>
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-ink-700">
+            {set.items.map((item) => (
+              <li class="flex gap-2">
+                <span aria-hidden="true" class="text-leaf-600">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 border-t border-cream-200 pt-3 text-xs text-ink-500">{set.note}</p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="mt-6 text-sm text-ink-500">
+    À la carte prices are on the <a class="font-bold text-leaf-700 underline" href={href('/menu/')}>full menu</a>. Tell us about allergies when you book — we will cook around them.
+  </p>
+</section>

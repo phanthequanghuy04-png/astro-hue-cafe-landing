@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { absoluteUrl, site, href } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.publishDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const ogImage = post.data.image
+  ? absoluteUrl(`/og/${post.id}.jpg`)
+  : absoluteUrl('/og-journal.jpg');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={ogImage}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 pb-14 pt-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+      <a class="font-bold text-leaf-700 underline" href={href('/journal/')}>Journal</a>
+      {' / '}
+      <span aria-current="page">{post.data.title}</span>
+    </nav>
+
+    <h1 class="mt-4 font-serif text-4xl font-bold leading-tight text-leaf-900">
+      {post.data.title}
+    </h1>
+    <p class="mt-3 text-sm text-ink-500">
+      <time datetime={post.data.publishDate.toISOString()}>{date}</time>
+      {' · '}
+      {post.data.tags.join(', ')}
+    </p>
+
+    {
+      post.data.image && (
+        <Image
+          src={post.data.image}
+          alt={post.data.imageAlt ?? post.data.title}
+          widths={[640, 960]}
+          sizes="(max-width: 768px) 100vw, 768px"
+          fetchpriority="high"
+          loading="eager"
+          quality={75}
+          class="mt-6 aspect-[3/2] w-full rounded-2xl object-cover shadow-lg"
+        />
+      )
+    }
+
+    <div class="md-content mt-8 max-w-none text-ink-700">
+      <Content />
+    </div>
+
+    <p class="mt-8">
+      <a
+        href={href('/journal/')}
+        class="font-bold text-leaf-700 underline decoration-clay-500 decoration-2 underline-offset-4"
+      >
+        ← Back to the journal
+      </a>
+    </p>
+  </article>
+</Base>

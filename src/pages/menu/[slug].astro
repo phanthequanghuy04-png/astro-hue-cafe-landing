@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { absoluteUrl, href } from '../../data/site';
+
+export async function getStaticPaths() {
+  const items = await getCollection('menu');
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const priceUsd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+}).format(item.data.priceUsd);
+const ogImage = item.data.image
+  ? absoluteUrl(`/og/${item.id}.jpg`)
+  : absoluteUrl('/og-menu.jpg');
+---
+
+<Base
+  title={item.data.title}
+  description={item.data.description}
+  ogImage={ogImage}
+  ogType="article"
+>
+  <article class="mx-auto max-w-3xl px-4 pb-14 pt-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+      <a class="font-bold text-leaf-700 underline" href={href('/menu/')}>Menu</a>
+      {' / '}
+      <span aria-current="page">{item.data.title}</span>
+    </nav>
+
+    <h1 class="mt-4 font-serif text-4xl font-bold text-leaf-900">{item.data.title}</h1>
+    <p class="mt-3 text-lg leading-relaxed text-ink-700">{item.data.description}</p>
+
+    <p class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <span class="rounded-full bg-leaf-700 px-3 py-1 font-bold text-cream-50">
+        {item.data.category}
+      </span>
+      <span class="text-2xl font-bold text-clay-600">
+        {item.data.priceVnd.toLocaleString('vi-VN')}₫
+      </span>
+      <span class="font-semibold text-ink-500">≈ {priceUsd}</span>
+    </p>
+
+    {
+      item.data.image && (
+        <Image
+          src={item.data.image}
+          alt={item.data.imageAlt ?? item.data.title}
+          widths={[640, 960]}
+          sizes="(max-width: 768px) 100vw, 768px"
+          fetchpriority="high"
+          loading="eager"
+          quality={75}
+          class="mt-6 aspect-[3/2] w-full rounded-2xl object-cover shadow-lg"
+        />
+      )
+    }
+
+    <div class="md-content mt-8 max-w-none text-ink-700">
+      <Content />
+    </div>
+
+    <p class="mt-8 text-sm text-ink-500">
+      Tags: {item.data.tags.join(', ')} · Added{' '}
+      {item.data.publishDate.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })}
+    </p>
+
+    <p class="mt-8">
+      <a
+        href={href('/menu/')}
+        class="font-bold text-leaf-700 underline decoration-clay-500 decoration-2 underline-offset-4"
+      >
+        ← Back to the full menu
+      </a>
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { href } from '../data/site';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const date = post.data.publishDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<article class="overflow-hidden rounded-2xl border border-cream-200 bg-white shadow-sm transition hover:shadow-md">
+  {
+    post.data.image ? (
+      <a href={href(`/journal/${post.id}/`)} tabindex="-1" aria-hidden="true">
+        <Image
+          src={post.data.image}
+          alt={post.data.imageAlt ?? post.data.title}
+          widths={[480, 720]}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
+          quality={75}
+          class="aspect-[3/2] w-full object-cover"
+        />
+      </a>
+    ) : null
+  }
+  <div class="p-5">
+    <p class="text-xs font-bold uppercase tracking-widest text-clay-600">
+      <time datetime={post.data.publishDate.toISOString()}>{date}</time>
+      {' · '}
+      {post.data.tags.join(', ')}
+    </p>
+    <h3 class="mt-2 font-serif text-xl font-bold leading-snug text-leaf-900">
+      <a href={href(`/journal/${post.id}/`)} class="hover:underline">{post.data.title}</a>
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-700">{post.data.description}</p>
+    <a
+      href={href(`/journal/${post.id}/`)}
+      class="mt-4 inline-block font-bold text-leaf-700 underline decoration-clay-500 decoration-2 underline-offset-4 hover:text-leaf-800"
+    >
+      Read the story →
+    </a>
+  </div>
+</article>

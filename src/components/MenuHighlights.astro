@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import MenuCard from './MenuCard.astro';
+import { href } from '../data/site';
+
+const featured = (await getCollection('menu', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.title.localeCompare(b.data.title),
+);
+---
+
+<section aria-labelledby="menu-heading" class="cv-auto mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-clay-600">From the menu</p>
+      <h2 id="menu-heading" class="mt-2 font-serif text-3xl font-bold text-leaf-900">
+        The four dishes Hue keeps coming back for
+      </h2>
+    </div>
+    <a
+      href={href('/menu/')}
+      class="font-bold text-leaf-700 underline decoration-clay-500 decoration-2 underline-offset-4 hover:text-leaf-800"
+    >
+      See the full menu →
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {featured.map((item) => <MenuCard item={item} />)}
+  </div>
+</section>

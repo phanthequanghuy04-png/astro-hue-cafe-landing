@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+---
+
+<section aria-label="At a glance" class="border-y border-cream-200 bg-cream-100">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-6 text-center sm:grid-cols-3 sm:px-6">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Opening hours</p>
+      <p class="mt-1 font-semibold text-ink-900">{site.hours}</p>
+    </div>
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Find us</p>
+      <p class="mt-1 font-semibold text-ink-900">{site.address}</p>
+    </div>
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Guest rating</p>
+      <p class="mt-1 font-semibold text-ink-900">
+        ★ {site.rating} / 5
+        <span class="font-normal text-ink-500">· {site.reviewCount} reviews</span>
+      </p>
+    </div>
+  </div>
+</section>

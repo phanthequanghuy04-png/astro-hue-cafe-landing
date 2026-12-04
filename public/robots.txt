@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phanthequanghuy04-png.github.io/astro-hue-cafe-landing/sitemap-index.xml

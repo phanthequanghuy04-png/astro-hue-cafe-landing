@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, canonical, ogImage, ogType, noindex, jsonLd } = Astro.props;
+
+// Default JSON-LD: the café as a Restaurant / LocalBusiness.
+// Pages may override it (e.g. a blog post passes Article data).
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  description: site.description,
+  servesCuisine: ['Vietnamese', 'Coffee', 'Cafe'],
+  priceRange: '₫25,000 - ₫149,000',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '12 Le Loi Street',
+    addressLocality: 'Hue',
+    addressRegion: 'Thua Thien Hue',
+    addressCountry: 'VN',
+  },
+  telephone: site.phone,
+  openingHours: 'Mo-Su 07:00-21:00',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: site.rating,
+    reviewCount: site.reviewCount,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogType={ogType}
+      noindex={noindex}
+    />
+  </head>
+  <body class="min-h-screen bg-cream-50 font-sans text-ink-900 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-leaf-800 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <!-- JSON-LD in <body> so it is re-evaluated on client-side navigation. -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultJsonLd)} />
+  </body>
+</html>

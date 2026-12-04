@@ -1,0 +1,50 @@
+---
+const faqs = [
+  {
+    q: 'Do I need to book a table?',
+    a: 'No — walk-ins are always welcome, and most mornings you can sit straight down. Booking helps on weekends and for groups of five or more, when we hold the riverside tables for you.',
+  },
+  {
+    q: 'Where are you, and when are you open?',
+    a: 'We are at 12 Le Loi Street, Hue, a short walk from the Perfume River promenade. We open every day from 7:00 AM to 9:00 PM, including public holidays.',
+  },
+  {
+    q: 'Do you take cards, or only cash?',
+    a: 'We take cash (Vietnamese dong), bank transfer, and all major Vietnamese e-wallets. International cards work at the counter — just ask.',
+  },
+  {
+    q: 'Is the terrace good for working?',
+    a: 'Yes, in the morning. We have power outlets at the wall tables and free Wi-Fi. After 11 AM the terrace fills up and gets lively, so bring headphones if you need quiet.',
+  },
+  {
+    q: 'Can you cater for allergies or vegetarians?',
+    a: 'Yes. Tell us when you book or when you order: the banh mi can be made with egg instead of pork, and most drinks can be made without condensed milk. Our kitchen is small, so we cannot guarantee a nut-free environment.',
+  },
+];
+---
+
+<section aria-labelledby="faq-heading" class="cv-auto mx-auto max-w-3xl px-4 py-14 sm:px-6">
+  <p class="text-center text-sm font-bold uppercase tracking-widest text-clay-600">Good to know</p>
+  <h2 id="faq-heading" class="mt-2 text-center font-serif text-3xl font-bold text-leaf-900">
+    Frequently asked questions
+  </h2>
+
+  <div class="mt-8 space-y-3">
+    {
+      faqs.map((faq) => (
+        <details class="faq-item rounded-xl border border-cream-200 bg-white shadow-sm">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-ink-900">
+            {faq.q}
+            <span aria-hidden="true" class="faq-chevron shrink-0 text-xl text-clay-600">
+              ⌄
+            </span>
+          </summary>
+          <p class="px-5 pb-5 leading-relaxed text-ink-700">{faq.a}</p>
+        </details>
+      ))
+    }
+  </div>
+  <p class="mt-6 text-center text-sm text-ink-500">
+    Anything else? Call us at +84 234 123 4567 or write to hello@hueriverside.cafe.
+  </p>
+</section>

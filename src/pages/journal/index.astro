@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { absoluteUrl } from '../../data/site';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+---
+
+<Base
+  title="Journal — Stories from a Riverside Café in Hue"
+  description="Short stories from Hue Riverside Café: how Hue invented salt coffee, what slow mornings by the Perfume River look like, and how we make our banh mi each morning."
+  ogImage={absoluteUrl('/og-journal.jpg')}
+>
+  <section class="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6">
+    <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Journal</p>
+    <h1 class="mt-2 font-serif text-4xl font-bold text-leaf-900">
+      Stories from the riverside
+    </h1>
+    <p class="mt-3 max-w-2xl leading-relaxed text-ink-700">
+      Short notes from our café: the food we make, the city we live in, and the mornings we
+      love. New stories appear when we have something worth saying — not on a schedule.
+    </p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,207 @@
+---
+import { site } from '../data/site';
+
+const formspreeConfigured = site.formspreeId !== 'YOUR_FORMSPREE_ID';
+const formAction = `https://formspree.io/f/${site.formspreeId}`;
+---
+
+<section id="book" aria-labelledby="book-heading" class="bg-cream-100 py-14">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-clay-600">Book a table</p>
+      <h2 id="book-heading" class="mt-2 font-serif text-3xl font-bold text-leaf-900">
+        Save a riverside table
+      </h2>
+      <p class="mt-3 leading-relaxed text-ink-700">
+        Tell us when you are coming and how many of you there are. We reply within a few hours
+        during opening times — and if you would rather just turn up, that works too.
+      </p>
+      <dl class="mt-6 space-y-3 text-sm">
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 font-bold text-ink-900">Address</dt>
+          <dd class="text-ink-700">{site.address}</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 font-bold text-ink-900">Hours</dt>
+          <dd class="text-ink-700">{site.hours}</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 font-bold text-ink-900">Phone</dt>
+          <dd class="text-ink-700">
+            <a class="underline" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <form
+      id="booking-form"
+      method="POST"
+      action={formAction}
+      class="rounded-2xl border border-cream-200 bg-white p-6 shadow-sm"
+      novalidate
+    >
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="booking-name" class="block text-sm font-bold text-ink-900">Your name *</label>
+          <input
+            id="booking-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            autocomplete="name"
+            placeholder="Lan Nguyen"
+            class="mt-1 w-full rounded-lg border border-cream-200 bg-cream-50 px-3 py-2.5 text-ink-900 placeholder:text-ink-500"
+          />
+        </div>
+        <div>
+          <label for="booking-email" class="block text-sm font-bold text-ink-900">Email *</label>
+          <input
+            id="booking-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="lan@example.com"
+            class="mt-1 w-full rounded-lg border border-cream-200 bg-cream-50 px-3 py-2.5 text-ink-900 placeholder:text-ink-500"
+          />
+        </div>
+        <div>
+          <label for="booking-date" class="block text-sm font-bold text-ink-900">Date *</label>
+          <input
+            id="booking-date"
+            name="date"
+            type="date"
+            required
+            class="mt-1 w-full rounded-lg border border-cream-200 bg-cream-50 px-3 py-2.5 text-ink-900"
+          />
+        </div>
+        <div>
+          <label for="booking-guests" class="block text-sm font-bold text-ink-900">Guests *</label>
+          <select
+            id="booking-guests"
+            name="guests"
+            required
+            class="mt-1 w-full rounded-lg border border-cream-200 bg-cream-50 px-3 py-2.5 text-ink-900"
+          >
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6+">6 or more</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="booking-notes" class="block text-sm font-bold text-ink-900">
+            Anything we should know? <span class="font-normal text-ink-500">(optional)</span>
+          </label>
+          <textarea
+            id="booking-notes"
+            name="message"
+            rows="3"
+            placeholder="Riverside table if possible — one vegetarian, please."
+            class="mt-1 w-full rounded-lg border border-cream-200 bg-cream-50 px-3 py-2.5 text-ink-900 placeholder:text-ink-500"
+          ></textarea>
+        </div>
+      </div>
+
+      <p id="form-error" role="alert" class="mt-4 hidden rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800"></p>
+      <p id="form-success" role="status" class="mt-4 hidden rounded-lg bg-leaf-700 px-3 py-2 text-sm font-semibold text-cream-50"></p>
+
+      {
+        !formspreeConfigured && (
+          <p class="mt-4 rounded-lg bg-cream-100 px-3 py-2 text-sm text-ink-700">
+            Online booking is not connected on this demo yet. To book right now, call{' '}
+            <a class="font-bold underline" href={`tel:${site.phone.replace(/\s/g, '')}`}>
+              {site.phone}
+            </a>{' '}
+            — it takes a minute.
+          </p>
+        )
+      }
+
+      <button
+        type="submit"
+        class="mt-5 w-full rounded-full bg-clay-500 px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-clay-600"
+      >
+        Request this table
+      </button>
+      <p class="mt-3 text-center text-xs text-ink-500">
+        No payment now — you pay at the café. We never share your details.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script define:vars={{ formspreeConfigured }}>
+  // Tiny vanilla validation + submit handling. No framework, no backend of our own.
+  const form = document.getElementById('booking-form');
+  const errorEl = document.getElementById('form-error');
+  const successEl = document.getElementById('form-success');
+
+  form?.addEventListener('submit', async (event) => {
+    const name = document.getElementById('booking-name');
+    const email = document.getElementById('booking-email');
+    const date = document.getElementById('booking-date');
+
+    const showError = (message) => {
+      if (!errorEl) return;
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+      successEl?.classList.add('hidden');
+    };
+
+    if (!name.value.trim() || name.value.trim().length < 2) {
+      event.preventDefault();
+      showError('Please tell us your name (at least 2 characters).');
+      name.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      event.preventDefault();
+      showError('Please enter a valid email address so we can confirm your table.');
+      email.focus();
+      return;
+    }
+    if (!date.value) {
+      event.preventDefault();
+      showError('Please pick a date for your visit.');
+      date.focus();
+      return;
+    }
+    if (!formspreeConfigured) {
+      // Demo without a connected form backend: do not post to a dead endpoint.
+      event.preventDefault();
+      if (successEl) {
+        successEl.textContent =
+          'Thanks, ' + name.value.trim() + '! This demo form is not connected to a mailbox yet — please call +84 234 123 4567 to confirm your table.';
+        successEl.classList.remove('hidden');
+        errorEl?.classList.add('hidden');
+      }
+      return;
+    }
+    // Formspree connected: submit via fetch so the page does not reload.
+    event.preventDefault();
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        form.reset();
+        if (successEl) {
+          successEl.textContent = 'Thank you! Your table request is in — we will confirm by email shortly.';
+          successEl.classList.remove('hidden');
+          errorEl?.classList.add('hidden');
+        }
+      } else {
+        showError('Something went wrong sending your request. Please try again or call us.');
+      }
+    } catch {
+      showError('Could not reach the booking service. Please try again or call us.');
+    }
+  });
+</script>

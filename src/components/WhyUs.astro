@@ -1,0 +1,42 @@
+---
+const benefits = [
+  {
+    icon: '☕',
+    title: 'Coffee the slow way',
+    text: 'Every cup is dripped through a phin filter to order — never brewed in a batch and left sitting. It takes four minutes, and it is worth every one of them.',
+  },
+  {
+    icon: '🌿',
+    title: 'Cooked fresh each morning',
+    text: 'Our pork marinates overnight, our baguettes arrive warm from the bakery, and our avocados are used the day they ripen. Small batches, no shortcuts.',
+  },
+  {
+    icon: '🏞️',
+    title: 'A table with a view',
+    text: 'We sit right on the Perfume River. Mornings are misty and quiet, afternoons are golden — and every seat on the terrace faces the water.',
+  },
+];
+---
+
+<section aria-labelledby="why-heading" class="cv-auto bg-leaf-800 py-14 text-cream-50">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-sm font-bold uppercase tracking-widest text-cream-200">Why us</p>
+    <h2 id="why-heading" class="mt-2 font-serif text-3xl font-bold">
+      A small café that does a few things properly
+    </h2>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        benefits.map((b) => (
+          <div class="rounded-2xl bg-leaf-700/60 p-6">
+            <p class="text-3xl" aria-hidden="true">
+              {b.icon}
+            </p>
+            <h3 class="mt-3 font-serif text-xl font-bold">{b.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-cream-100/90">{b.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

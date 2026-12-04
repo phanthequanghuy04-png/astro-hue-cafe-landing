@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import MenuHighlights from '../components/MenuHighlights.astro';
+import WhyUs from '../components/WhyUs.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import BookingForm from '../components/BookingForm.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site, absoluteUrl, href } from '../data/site';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
+---
+
+<Base
+  title="Slow Coffee by the Perfume River, Hue"
+  description="Hue Riverside Café is a small family-run café on the Perfume River in Hue, Vietnam — salt coffee, egg coffee, fresh banh mi and a quiet terrace, open daily 7 AM to 9 PM."
+  ogImage={absoluteUrl('/og-home.jpg')}
+>
+  <Hero />
+  <TrustBar />
+  <MenuHighlights />
+  <WhyUs />
+  <Testimonials />
+  <Pricing />
+
+  <section aria-labelledby="journal-heading" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-clay-600">From the journal</p>
+        <h2 id="journal-heading" class="mt-2 font-serif text-3xl font-bold text-leaf-900">
+          Stories from the riverside
+        </h2>
+      </div>
+      <a
+        href={href('/journal/')}
+        class="font-bold text-leaf-700 underline decoration-clay-500 decoration-2 underline-offset-4 hover:text-leaf-800"
+      >
+        Read all stories →
+      </a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-heading" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+    <div class="rounded-2xl bg-leaf-800 p-8 text-cream-50 sm:p-10">
+      <h2 id="visit-heading" class="font-serif text-3xl font-bold">Visit us</h2>
+      <p class="mt-3 max-w-2xl leading-relaxed text-cream-100/90">
+        We are a five-minute walk from the Perfume River promenade and ten minutes from the
+        Imperial City. Come early for the mist on the river — that is when the café is at its best.
+      </p>
+      <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="font-bold uppercase tracking-widest text-cream-200">Address</dt>
+          <dd class="mt-1">{site.address}</dd>
+        </div>
+        <div>
+          <dt class="font-bold uppercase tracking-widest text-cream-200">Hours</dt>
+          <dd class="mt-1">{site.hours}</dd>
+        </div>
+        <div>
+          <dt class="font-bold uppercase tracking-widest text-cream-200">Contact</dt>
+          <dd class="mt-1">
+            <a class="inline-block py-1 underline hover:text-white" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br />
+            <a class="inline-block py-1 underline hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+          </dd>
+        </div>
+      </dl>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Le+Loi+Street+Hue+Vietnam"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-block rounded-full bg-cream-50 px-5 py-2.5 text-sm font-bold text-leaf-800 transition hover:bg-white"
+      >
+        Open in Google Maps →
+      </a>
+    </div>
+  </section>
+
+  <Faq />
+  <BookingForm />
+</Base>
