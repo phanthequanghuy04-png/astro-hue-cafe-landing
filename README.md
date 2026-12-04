@@ -23,7 +23,7 @@ Desktop, measured 2026-12-05:
 
 ![Lighthouse desktop scores: Performance 100, Accessibility 100, Best Practices 100, SEO 100](docs/screenshots/lighthouse-desktop-scores.png)
 
-Core Web Vitals (mobile, 2026-12-05 runs): **LCP 1.7s** (< 2.5s), **CLS 0** (< 0.1), **FCP 0.8s**, **TBT 40–350ms** (varies run to run — see note below). Shipped JavaScript on the landing page: **0 bytes** — no framework, no client JS bundle at all (the mobile menu and form validation are a few lines of inline vanilla JS; the FAQ is a native `<details>` element).
+Core Web Vitals (mobile, 2026-12-05 runs): **LCP 1.7s** (< 2.5s), **CLS 0** (< 0.1), **FCP 0.8s**, **TBT 40–350ms** (varies run to run — see note below). Shipped JavaScript on the landing page: **0 KB external JS bundle** — no framework, no client JS file at all (the mobile menu and form validation are a few lines of inline vanilla JS; the FAQ is a native `<details>` element).
 
 > **Honesty note on the mobile score.** Mobile Performance is **not a stable 96** — it fluctuates 92–100 between runs because Total Blocking Time (40–350ms) varies with CPU throttling noise on this 0-JS page (the main-thread cost is style/layout, not JavaScript; the report shows 0 scripts, 1 stylesheet, no render-blocking resources). The hero image already uses `fetchpriority="high"` + eager loading, and there is no diagnosed code fix for the variance — so no single "96" is claimed here. **A live-URL PageSpeed run could not be done from this environment**: the PageSpeed Insights API returned HTTP 429 (shared daily quota exhausted) and headless Chrome here cannot reach the internet through the egress proxy, so the re-measurement ran against the production build served locally — verified byte-identical to the deployed `gh-pages` files (`index.html` and hero image md5 match the live URL). A PageSpeed Insights run from a normal network is still worth doing to confirm the live number.
 
@@ -35,7 +35,7 @@ Core Web Vitals (mobile, 2026-12-05 runs): **LCP 1.7s** (< 2.5s), **CLS 0** (< 0
 | Content | Content Collections (`menu`, `posts`) with Zod schemas — title 15–70 chars, description 120–170 chars, publishDate, 1–8 tags. A post missing a required field **fails the build** (verified) |
 | SEO | Per-page title/description/canonical/OG image, `Seo.astro` component, JSON-LD `Restaurant` (+ `Article` on posts), `@astrojs/sitemap`, `robots.txt`, RSS feed — all return 200; 15/15 unique titles and descriptions |
 | Images | `astro:assets` (AVIF/WebP via Sharp), responsive `srcset`, hero `fetchpriority="high"`, lazy loading below the fold, full alt text |
-| Performance | 0 KB shipped JS, 26 KB CSS (6 KB gzip), `content-visibility` on below-fold sections, system font stack (no webfont downloads) |
+| Performance | 0 KB external JS bundle (only a few lines of inline vanilla JS), 26 KB CSS (6 KB gzip), `content-visibility` on below-fold sections, system font stack (no webfont downloads) |
 | Accessibility | Skip link, semantic landmarks, one H1 per page, visible `:focus-visible` outlines, real `<label>`s on every form field, 24px+ touch targets, keyboard-tested mobile menu |
 | Booking form | Validated client-side; posts to Formspree when a form ID is set in `src/data/site.ts` (free), otherwise shows a "call us" note instead of failing silently |
 
