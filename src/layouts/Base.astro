@@ -35,11 +35,9 @@ const defaultJsonLd = {
   },
   telephone: site.phone,
   openingHours: 'Mo-Su 07:00-21:00',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: site.rating,
-    reviewCount: site.reviewCount,
-  },
+  // NOTE: no aggregateRating here on purpose. The 4.9 / 212 reviews shown
+  // on the page are fictional demo figures (labelled as such on the page),
+  // and structured data must not present them as real reviews.
 };
 ---
 
