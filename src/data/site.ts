@@ -20,7 +20,7 @@ export const site = {
   reviewCount: 212,
   // Booking form: connect a free Formspree form and paste its ID here.
   // Until then the form shows a "call us instead" note instead of failing silently.
-  formspreeId: 'YOUR_FORMSPREE_ID',
+  formspreeId: 'xqpbzjvg',
   social: {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',
